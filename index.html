@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D06 log</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #e7edf0;
+    --grid: rgba(60, 90, 110, .10);
+    --panel: #f5f8f9;
+    --ink: #1a2836;
+    --rule: #9db2bf;
+    --accent: #b0352d;
+    --on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #131a21;
+      --grid: rgba(150, 190, 215, .07);
+      --panel: #1a232b;
+      --ink: #dce6eb;
+      --rule: #3b4c59;
+      --accent: #e46a60;
+      --on-accent: #131a21;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem 4rem;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font: 16px/1.5 "Courier New", ui-monospace, monospace;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  h1 {
+    margin: 0;
+    font: 700 5rem/1 "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    font-stretch: condensed;
+    letter-spacing: -.02em;
+    color: var(--accent);
+  }
+  .lede { margin: .25rem 0 2rem; }
+  #problems { margin: -1rem 0 2rem; padding: .6rem .9rem; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; }
+  #problems:empty { display: none; }
+  .day-block + .day-block { margin-top: .5rem; }
+  .day {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: .85rem 1rem;
+    border: 2px solid var(--ink);
+    border-left-width: 10px;
+    background: var(--panel);
+    color: var(--ink);
+    font: 700 1.1rem/1.2 "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    text-align: left;
+    cursor: pointer;
+  }
+  .day .name { flex: 1; }
+  .day .count { margin-right: 1rem; font: 400 .9rem/1 "Courier New", monospace; }
+  .day .count:empty { display: none; }
+  .day::after { content: "+"; font: 700 1.4rem/1 "Courier New", monospace; }
+  .day[aria-expanded="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .day[aria-expanded="true"]::after { content: "\2212"; }
+  .day:hover { border-color: var(--accent); }
+  .day:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .panel {
+    border: 2px solid var(--ink);
+    border-top: 0;
+    background: var(--panel);
+  }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  caption {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  th, td { padding: .6rem .9rem; text-align: left; vertical-align: top; }
+  th {
+    border-bottom: 2px solid var(--ink);
+    font: 700 1rem/1.2 "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  }
+  td { min-height: 2.6rem; border-bottom: 1px solid var(--rule); white-space: pre-wrap; overflow-wrap: anywhere; }
+  tr:last-child td { border-bottom: 0; }
+  th:first-child, td:first-child {
+    width: 10.5rem;
+    border-right: 2px solid var(--accent);
+  }
+  td.empty { border-right: 0; font-style: italic; }
+  @media (max-width: 30rem) {
+    h1 { font-size: 3.75rem; }
+    th:first-child, td:first-child { width: 7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!--
+  ADD LOGS HERE, inside the <script id="logs"> block below.
+
+    !Monday              starts a day (Monday ... Sunday)
+    |December 12, 2026   Date cell
+    |324 324 324 1       Log cell. Lines after it (without | at the start)
+    7826 72              belong to the same log.
+    |-                   ends the entry
+
+  For another entry on the same day, repeat the | lines and finish with |-
+  For another day, start a new !Day line.
+-->
+<script type="text/plain" id="logs">
+!Saturday
+|December 12, 2026
+|324 324 324 1
+7826 72
+81643 10569 44524 64928 44285  60112 91736 24512 72679 23828 08320 84596 83915 80229 93624 76853 48919 29712 27781 64797 68423 65551 62790 91944 83841 16095 62286 55037 78155 87255 36392 12103 13523 41430 06116 43097 60021 55809 77547 44088 86666 44512 98279 26717 83195 22291 03922 98011 43835 34243 53236 28792 63922 85485 35695 10847 19723 27447 86485 17613 54573 03505 84648 06169 57226 42340 70405 46845 16458 60818 47451 10957
+|-
+</script>
+
+<main>
+  <h1>D06</h1>
+  <p class="lede">Select a day to open its log.</p>
+  <p id="problems"></p>
+
+    <section class="day-block">
+      <button class="day" id="b-mon" type="button" aria-expanded="false" aria-controls="p-mon"><span class="name">Monday</span><span class="count"></span></button>
+      <div class="panel" id="p-mon" role="region" aria-labelledby="b-mon" hidden>
+        <div class="scroll">
+          <table>
+            <caption>D06 log, Monday</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Log</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="day-block">
+      <button class="day" id="b-tue" type="button" aria-expanded="false" aria-controls="p-tue"><span class="name">Tuesday</span><span class="count"></span></button>
+      <div class="panel" id="p-tue" role="region" aria-labelledby="b-tue" hidden>
+        <div class="scroll">
+          <table>
+            <caption>D06 log, Tuesday</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Log</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="day-block">
+      <button class="day" id="b-wed" type="button" aria-expanded="false" aria-controls="p-wed"><span class="name">Wednesday</span><span class="count"></span></button>
+      <div class="panel" id="p-wed" role="region" aria-labelledby="b-wed" hidden>
+        <div class="scroll">
+          <table>
+            <caption>D06 log, Wednesday</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Log</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="day-block">
+      <button class="day" id="b-thu" type="button" aria-expanded="false" aria-controls="p-thu"><span class="name">Thursday</span><span class="count"></span></button>
+      <div class="panel" id="p-thu" role="region" aria-labelledby="b-thu" hidden>
+        <div class="scroll">
+          <table>
+            <caption>D06 log, Thursday</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Log</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="day-block">
+      <button class="day" id="b-fri" type="button" aria-expanded="false" aria-controls="p-fri"><span class="name">Friday</span><span class="count"></span></button>
+      <div class="panel" id="p-fri" role="region" aria-labelledby="b-fri" hidden>
+        <div class="scroll">
+          <table>
+            <caption>D06 log, Friday</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Log</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="day-block">
+      <button class="day" id="b-sat" type="button" aria-expanded="false" aria-controls="p-sat"><span class="name">Saturday</span><span class="count"></span></button>
+      <div class="panel" id="p-sat" role="region" aria-labelledby="b-sat" hidden>
+        <div class="scroll">
+          <table>
+            <caption>D06 log, Saturday</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Log</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="day-block">
+      <button class="day" id="b-sun" type="button" aria-expanded="false" aria-controls="p-sun"><span class="name">Sunday</span><span class="count"></span></button>
+      <div class="panel" id="p-sun" role="region" aria-labelledby="b-sun" hidden>
+        <div class="scroll">
+          <table>
+            <caption>D06 log, Sunday</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Log</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+</main>
+<script>
+  var DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+
+  // Reads the wiki-style text in <script id="logs"> into { mon: [{date, text}], ... }
+  function parseLogs(source, problems) {
+    var logs = {};
+    DAYS.forEach(function (d) { logs[d] = []; });
+
+    var day = null;
+    var cells = [];   // each cell is an array of lines
+
+    function flush() {
+      if (day && cells.length) {
+        logs[day].push({
+          date: cells[0].join("\n"),
+          text: (cells[1] || []).join("\n")
+        });
+      }
+      cells = [];
+    }
+
+    source.split(/\r?\n/).forEach(function (raw, i) {
+      var line = raw.trim();
+      if (!line) return;
+
+      if (line.charAt(0) === "!") {
+        flush();
+        var key = line.slice(1).trim().slice(0, 3).toLowerCase();
+        if (DAYS.indexOf(key) === -1) {
+          day = null;
+          problems.push("Unknown day \u201c" + line.slice(1).trim() + "\u201d in the logs.");
+        } else {
+          day = key;
+        }
+        return;
+      }
+
+      if (line === "|-") { flush(); return; }
+
+      if (line.charAt(0) === "|") {
+        line.slice(1).split("||").forEach(function (cell) {
+          cells.push([cell.trim()]);
+        });
+        return;
+      }
+
+      if (cells.length) {
+        cells[cells.length - 1].push(line);   // continuation of the last cell
+      }
+    });
+
+    flush();
+    return logs;
+  }
+
+  function render(day, list) {
+    var tbody = document.querySelector("#p-" + day + " tbody");
+    tbody.textContent = "";
+
+    document.querySelector("#b-" + day + " .count").textContent =
+      list.length ? list.length + (list.length === 1 ? " log" : " logs") : "";
+
+    if (!list.length) {
+      var row = tbody.insertRow();
+      var cell = row.insertCell();
+      cell.colSpan = 2;
+      cell.className = "empty";
+      cell.textContent = "No logs yet.";
+      return;
+    }
+
+    list.forEach(function (entry) {
+      var row = tbody.insertRow();
+      row.insertCell().textContent = entry.date;
+      row.insertCell().textContent = entry.text;
+    });
+  }
+
+  var problems = [];
+  var logs = parseLogs(document.getElementById("logs").textContent, problems);
+  DAYS.forEach(function (day) { render(day, logs[day]); });
+  document.getElementById("problems").textContent = problems.join(" ");
+
+  document.querySelectorAll(".day").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var open = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!open));
+      document.getElementById(button.getAttribute("aria-controls")).hidden = open;
+    });
+  });
+</script>
+</body>
+</html>
